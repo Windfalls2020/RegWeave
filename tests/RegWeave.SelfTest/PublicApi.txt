@@ -1,0 +1,1143 @@
+TYPE RegWeave.Codecs.IPayloadCodec`1 : 
+  Method T Decode(System.ReadOnlySpan`1[System.Byte])
+  Method Void Encode(T, System.Span`1[System.Byte])
+  Property Int32 ByteCount
+TYPE RegWeave.Codecs.RegisterCodec : System.Object
+  Method Boolean DecodeBitValue(RegWeave.Core.RegisterBinding, System.ReadOnlySpan`1[System.Byte])
+  Method Int32 EncodeObject(RegWeave.Core.RegisterBinding, System.Object, System.Span`1[System.Byte])
+  Method Int32 Encode[T](RegWeave.Core.RegisterBinding, T, System.Span`1[System.Byte])
+  Method Int32 RequiredBytes(RegWeave.Core.RegisterBinding)
+  Method Int32 RequiredUnits(RegWeave.Core.RegisterAreaDescriptor, RegWeave.Core.RegisterValueTypeId, Int32)
+  Method System.Object DecodeObject(RegWeave.Core.RegisterBinding, System.ReadOnlySpan`1[System.Byte])
+  Method System.Object ParseInvariant(RegWeave.Core.IRegisterDefinition, System.String)
+  Method T Decode[T](RegWeave.Core.RegisterBinding, System.ReadOnlySpan`1[System.Byte])
+  Method Void SetBitValue(RegWeave.Core.RegisterBinding, System.Span`1[System.Byte], Boolean)
+TYPE RegWeave.Codecs.TextPayloadCodec : System.Object
+  Constructor Void .ctor(Int32, System.Text.Encoding, Int32, RegWeave.Core.ByteOrder)
+  Method System.String Decode(System.ReadOnlySpan`1[System.Byte])
+  Method Void Encode(System.String, System.Span`1[System.Byte])
+  Property Int32 ByteCount
+TYPE RegWeave.Configuration.RegisterMapDocument : System.Object
+  Method RegWeave.Configuration.RegisterMapDocument Create(RegWeave.Core.RegisterDefinitionCatalog, System.Collections.Generic.IReadOnlyDictionary`2[System.String,RegWeave.Configuration.RegisterRecordLayout], System.String, Int32)
+  Method RegWeave.Configuration.RegisterMapDocument Load(System.IO.Stream)
+  Property Int32 Station
+  Property RegWeave.Core.RegisterDefinitionCatalog Catalog
+  Property System.Collections.Generic.IReadOnlyDictionary`2[System.String,RegWeave.Configuration.RegisterRecordLayout] Records
+  Property System.String SourceHash
+TYPE RegWeave.Configuration.RegisterRecordField : System.Object
+  Constructor Void .ctor(System.String, Int32, Int32, System.String)
+  Method Boolean Equals(RegWeave.Configuration.RegisterRecordField)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Configuration.RegisterRecordField <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef, Int32 ByRef, Int32 ByRef, System.String ByRef)
+  Property Int32 ByteCount
+  Property Int32 ByteOffset
+  Property System.String Encoding
+  Property System.String Name
+TYPE RegWeave.Configuration.RegisterRecordLayout : System.Object
+  Constructor Void .ctor(System.String, System.Collections.Generic.IEnumerable`1[RegWeave.Configuration.RegisterRecordField], System.Collections.Generic.IEnumerable`1[System.Collections.Generic.KeyValuePair`2[System.String,System.String]])
+  Method Boolean TryGet(System.String, RegWeave.Configuration.RegisterRecordField ByRef)
+  Method Byte[] Encode(System.Collections.Generic.IReadOnlyDictionary`2[System.String,System.Object], Int32)
+  Method Byte[] Encode(System.Collections.Generic.IReadOnlyDictionary`2[System.String,System.Object], Int32, System.ReadOnlySpan`1[System.Byte])
+  Method RegWeave.Configuration.RegisterRecordField Get(System.String)
+  Method System.Collections.Generic.IReadOnlyDictionary`2[System.String,System.Object] Decode(System.ReadOnlySpan`1[System.Byte])
+  Method T ReadField[T](RegWeave.Configuration.RegisterRecordField, System.ReadOnlySpan`1[System.Byte])
+  Method Void ValidatePayload(System.ReadOnlySpan`1[System.Byte])
+  Method Void WriteField[T](RegWeave.Configuration.RegisterRecordField, System.Span`1[System.Byte], T, Byte)
+  Property Int32 ByteCount
+  Property System.Collections.Generic.IReadOnlyList`1[RegWeave.Configuration.RegisterRecordField] Fields
+  Property System.String Name
+TYPE RegWeave.Core.BitOrder : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.BitOrder LeastSignificantBitFirst = 0
+  Field RegWeave.Core.BitOrder MostSignificantBitFirst = 1
+TYPE RegWeave.Core.BuiltInValueTypes : System.Object
+  Field RegWeave.Core.RegisterValueTypeId Ascii
+  Field RegWeave.Core.RegisterValueTypeId Bit
+  Field RegWeave.Core.RegisterValueTypeId Bytes
+  Field RegWeave.Core.RegisterValueTypeId DateTime
+  Field RegWeave.Core.RegisterValueTypeId Int16
+  Field RegWeave.Core.RegisterValueTypeId Int32
+  Field RegWeave.Core.RegisterValueTypeId Int64
+  Field RegWeave.Core.RegisterValueTypeId Int8
+  Field RegWeave.Core.RegisterValueTypeId Real32
+  Field RegWeave.Core.RegisterValueTypeId Real64
+  Field RegWeave.Core.RegisterValueTypeId UInt16
+  Field RegWeave.Core.RegisterValueTypeId UInt32
+  Field RegWeave.Core.RegisterValueTypeId UInt64
+  Field RegWeave.Core.RegisterValueTypeId UInt8
+  Method RegWeave.Core.RegisterValueTypeId For[T]()
+TYPE RegWeave.Core.ByteOrder : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.ByteOrder Big = 1
+  Field RegWeave.Core.ByteOrder Little = 0
+TYPE RegWeave.Core.ConnectionHealthSnapshot : System.Object
+  Constructor Void .ctor(RegWeave.Core.ConnectionState, System.Nullable`1[System.DateTimeOffset], System.Nullable`1[System.DateTimeOffset], Int32, Int32, System.Nullable`1[System.Int64], RegWeave.Core.ErrorClass, System.String, System.Nullable`1[System.DateTimeOffset])
+  Method Boolean Equals(RegWeave.Core.ConnectionHealthSnapshot)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Core.ConnectionHealthSnapshot <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.ConnectionState ByRef, System.Nullable`1[System.DateTimeOffset] ByRef, System.Nullable`1[System.DateTimeOffset] ByRef, Int32 ByRef, Int32 ByRef, System.Nullable`1[System.Int64] ByRef, RegWeave.Core.ErrorClass ByRef, System.String ByRef, System.Nullable`1[System.DateTimeOffset] ByRef)
+  Property Boolean IsPeerVerified
+  Property Int32 ConsecutiveFailures
+  Property Int32 RetryCount
+  Property RegWeave.Core.ConnectionState State
+  Property RegWeave.Core.ErrorClass LastErrorClass
+  Property System.Nullable`1[System.DateTimeOffset] LastFailure
+  Property System.Nullable`1[System.DateTimeOffset] LastSuccess
+  Property System.Nullable`1[System.DateTimeOffset] NextRetryAt
+  Property System.Nullable`1[System.Int64] NativeErrorCode
+  Property System.String LastError
+TYPE RegWeave.Core.ConnectionState : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.ConnectionState Connecting = 2
+  Field RegWeave.Core.ConnectionState Degraded = 4
+  Field RegWeave.Core.ConnectionState Disposed = 8
+  Field RegWeave.Core.ConnectionState Offline = 5
+  Field RegWeave.Core.ConnectionState Online = 3
+  Field RegWeave.Core.ConnectionState Reconnecting = 6
+  Field RegWeave.Core.ConnectionState Starting = 1
+  Field RegWeave.Core.ConnectionState Stopped = 0
+  Field RegWeave.Core.ConnectionState Stopping = 7
+TYPE RegWeave.Core.DesiredSignalSample`1 : System.ValueType
+  Method RegWeave.Core.DesiredSignalSample`1[T] FromIntent(T, Int64, Int64, Boolean, RegWeave.Core.OutputDeliveryState, System.Nullable`1[System.DateTimeOffset], RegWeave.Core.SignalWriteResult)
+  Property Boolean HasPending
+  Property Boolean HasValue
+  Property Int64 Revision
+  Property Int64 TransferredRevision
+  Property RegWeave.Core.OutputDeliveryState State
+  Property RegWeave.Core.SignalWriteResult LastTransfer
+  Property System.Nullable`1[System.DateTimeOffset] StagedAt
+  Property T Value
+TYPE RegWeave.Core.ErrorClass : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.ErrorClass Cancelled = 7
+  Field RegWeave.Core.ErrorClass InvalidAddress = 5
+  Field RegWeave.Core.ErrorClass InvalidConfiguration = 4
+  Field RegWeave.Core.ErrorClass NativeEnvironment = 6
+  Field RegWeave.Core.ErrorClass None = 0
+  Field RegWeave.Core.ErrorClass Protocol = 3
+  Field RegWeave.Core.ErrorClass Timeout = 2
+  Field RegWeave.Core.ErrorClass TransportUnavailable = 1
+  Field RegWeave.Core.ErrorClass Unknown = 8
+TYPE RegWeave.Core.IBoundedPayload : 
+  Property Int64 RetainedBytes
+TYPE RegWeave.Core.ICachedSignal`1 : 
+  Method Boolean TryRead(RegWeave.Core.SignalSample`1[T] ByRef)
+  Property RegWeave.Core.ISignalGeneration Acquisition
+  Property System.Guid EndpointInstanceId
+  Property System.String SignalId
+TYPE RegWeave.Core.IControllerEndpoint : 
+  Method System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task WaitForReadyAsync(System.Threading.CancellationToken)
+  Property RegWeave.Core.ConnectionState State
+  Property System.Guid EndpointInstanceId
+TYPE RegWeave.Core.INodeConnectionSource : 
+  Event System.Action`1[RegWeave.Core.ConnectionState] ConnectionStateChanged
+TYPE RegWeave.Core.INodeOperationTransport`1 : 
+  Method System.Threading.Tasks.ValueTask`1[RegWeave.Core.NodeOperationResult`1[TReply]] InvokeAsync[TRequest,TReply](TNode, TRequest, System.Guid, Int32, System.Threading.CancellationToken)
+TYPE RegWeave.Core.INodeSubscriptionTransport`1 : 
+  Method RegWeave.Core.INodeSubscription`1[TNode] CreateSubscription(System.TimeSpan)
+TYPE RegWeave.Core.INodeSubscription`1 : 
+  Method System.Threading.Tasks.Task RunAsync(System.Action`1[System.TimeSpan], System.Threading.CancellationToken)
+  Method Void Add[T](TNode, System.Action`1[RegWeave.Core.SignalSample`1[T]])
+TYPE RegWeave.Core.INodeTransport`1 : 
+  Method System.Collections.Generic.IAsyncEnumerable`1[RegWeave.Core.SignalSample`1[T]] ObserveAsync[T](TNode, System.Threading.CancellationToken)
+  Method System.Threading.Tasks.ValueTask OpenAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.ValueTask`1[RegWeave.Core.NodeWriteResult[]] WriteAsync[T](System.ReadOnlyMemory`1[TNode], System.ReadOnlyMemory`1[T], System.Threading.CancellationToken)
+  Method System.Threading.Tasks.ValueTask`1[RegWeave.Core.SignalSample`1[T][]] ReadAsync[T](System.ReadOnlyMemory`1[TNode], System.Threading.CancellationToken)
+  Property Int32 MaxBatchSize
+  Property Int32 MaxConcurrentRequests
+  Property RegWeave.Core.NodeCapabilities Capabilities
+  Property RegWeave.Core.NodeOperationLimits Limits
+TYPE RegWeave.Core.IObservableSignal`1 : 
+  Method System.IObservable`1[RegWeave.Core.SignalSample`1[T]] Observe(System.Nullable`1[System.Int32], Int64)
+TYPE RegWeave.Core.IOutputSignal`1 : 
+  Method Boolean TryReadDesired(RegWeave.Core.DesiredSignalSample`1[T] ByRef)
+  Method RegWeave.Core.SignalStageResult Stage(T)
+  Method RegWeave.Core.SignalStageResult Stage(T, RegWeave.Core.SignalWriteGuard)
+  Method System.Threading.Tasks.Task`1[RegWeave.Core.SignalWriteResult] CommitAsync(System.Threading.CancellationToken)
+  Property RegWeave.Core.ISignalGeneration Acquisition
+  Property RegWeave.Core.OutputDeliveryMode DeliveryMode
+  Property System.Guid EndpointInstanceId
+  Property System.String SignalId
+TYPE RegWeave.Core.IRegisterBindingSchema : 
+  Method Boolean TryGetBinding(System.String, RegWeave.Core.RegisterBinding ByRef)
+  Method RegWeave.Core.RegisterBinding GetBinding(System.String)
+TYPE RegWeave.Core.IRegisterDefinition : 
+  Method Void ValidateAgainst(RegWeave.Core.RegisterAreaCatalog)
+  Property RegWeave.Core.RegisterAccess Access
+  Property RegWeave.Core.RegisterBinding Binding
+  Property System.String DisplayName
+  Property System.String Group
+  Property System.String Id
+  Property System.Type ClrType
+TYPE RegWeave.Core.IRegisterTransport : 
+  Method Boolean SupportsDiagnosticWrite(RegWeave.Core.RegisterAreaId)
+  Method RegWeave.Core.IoResult Close()
+  Method RegWeave.Core.IoResult Open()
+  Method RegWeave.Core.IoResult Probe()
+  Method RegWeave.Core.IoResult Read(RegWeave.Core.RegisterRange, System.Span`1[System.Byte])
+  Method RegWeave.Core.IoResult ReadBits(RegWeave.Core.RegisterBitRange, System.Span`1[System.Byte])
+  Method RegWeave.Core.IoResult Recover()
+  Method RegWeave.Core.IoResult Write(RegWeave.Core.RegisterRange, System.ReadOnlySpan`1[System.Byte])
+  Method RegWeave.Core.IoResult WriteBits(RegWeave.Core.RegisterBitRange, System.ReadOnlySpan`1[System.Byte])
+  Method RegWeave.Core.IoResult WriteDiagnostic(RegWeave.Core.RegisterBinding, System.ReadOnlySpan`1[System.Byte])
+  Property RegWeave.Core.RegisterTransportCapabilities Capabilities
+TYPE RegWeave.Core.ISignalGeneration : 
+  Method Boolean IsCurrent(Int64)
+  Property Int64 Generation
+TYPE RegWeave.Core.IoFailureScope : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.IoFailureScope Address = 1
+  Field RegWeave.Core.IoFailureScope Endpoint = 0
+TYPE RegWeave.Core.IoResult : System.ValueType
+  Constructor Void .ctor(RegWeave.Core.IoStatus, Int64, Int32, RegWeave.Core.ErrorClass, System.String)
+  Method Boolean Equals(RegWeave.Core.IoResult)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Core.IoResult Cancelled(System.String)
+  Method RegWeave.Core.IoResult Failed(System.String)
+  Method RegWeave.Core.IoResult Invalid(System.String)
+  Method RegWeave.Core.IoResult Native(Int64, System.String)
+  Method RegWeave.Core.IoResult Offline(System.String)
+  Method RegWeave.Core.IoResult Ok(Int32)
+  Method RegWeave.Core.IoResult ProtocolError(Int64, System.String)
+  Method RegWeave.Core.IoResult Timeout(System.String)
+  Method RegWeave.Core.IoResult Unsupported(System.String)
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.IoStatus ByRef, Int64 ByRef, Int32 ByRef, RegWeave.Core.ErrorClass ByRef, System.String ByRef)
+  Property Boolean IsSuccess
+  Property Boolean WriteNotApplied
+  Property Int32 UnitsTransferred
+  Property Int64 NativeCode
+  Property RegWeave.Core.ErrorClass ErrorClass
+  Property RegWeave.Core.IoFailureScope FailureScope
+  Property RegWeave.Core.IoStatus Status
+  Property System.Nullable`1[System.TimeSpan] RetryAfter
+  Property System.String Message
+TYPE RegWeave.Core.IoStatus : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.IoStatus AccessDenied = 5
+  Field RegWeave.Core.IoStatus Busy = 7
+  Field RegWeave.Core.IoStatus Cancelled = 3
+  Field RegWeave.Core.IoStatus ConfigurationError = 10
+  Field RegWeave.Core.IoStatus Failed = 11
+  Field RegWeave.Core.IoStatus InvalidAddress = 4
+  Field RegWeave.Core.IoStatus NativeError = 9
+  Field RegWeave.Core.IoStatus Offline = 1
+  Field RegWeave.Core.IoStatus ProtocolError = 8
+  Field RegWeave.Core.IoStatus Success = 0
+  Field RegWeave.Core.IoStatus Timeout = 2
+  Field RegWeave.Core.IoStatus Unsupported = 6
+TYPE RegWeave.Core.MonitorMode : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.MonitorMode CyclicRead = 0
+  Field RegWeave.Core.MonitorMode CyclicWrite = 2
+  Field RegWeave.Core.MonitorMode ReadOnce = 1
+  Field RegWeave.Core.MonitorMode WriteOnce = 3
+TYPE RegWeave.Core.NodeCapabilities : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.NodeCapabilities None = 0
+  Field RegWeave.Core.NodeCapabilities Read = 1
+  Field RegWeave.Core.NodeCapabilities Subscribe = 4
+  Field RegWeave.Core.NodeCapabilities Write = 2
+TYPE RegWeave.Core.NodeOperationLimits : System.ValueType
+  Constructor Void .ctor(Int32, Int32, Int32, Int32)
+  Method Boolean Equals(RegWeave.Core.NodeOperationLimits)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(Int32 ByRef, Int32 ByRef, Int32 ByRef, Int32 ByRef)
+  Property Int32 ReadNodes
+  Property Int32 SubscriptionItems
+  Property Int32 ValueBytes
+  Property Int32 WriteNodes
+TYPE RegWeave.Core.NodeOperationOutcome : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.NodeOperationOutcome Accepted = 2
+  Field RegWeave.Core.NodeOperationOutcome Completed = 3
+  Field RegWeave.Core.NodeOperationOutcome DeliveryUncertain = 4
+  Field RegWeave.Core.NodeOperationOutcome NotDispatched = 0
+  Field RegWeave.Core.NodeOperationOutcome Rejected = 1
+TYPE RegWeave.Core.NodeOperationReceipt`1 : System.Object
+  Property Boolean DispatchStarted
+  Property Int64 SessionGeneration
+  Property System.Guid EndpointInstanceId
+  Property System.Guid OperationId
+  Property System.Threading.Tasks.Task`1[RegWeave.Core.NodeOperationResult`1[TReply]] Completion
+TYPE RegWeave.Core.NodeOperationResult`1 : System.ValueType
+  Constructor Void .ctor(RegWeave.Core.NodeOperationOutcome, RegWeave.Core.IoResult, TReply)
+  Method Boolean Equals(RegWeave.Core.NodeOperationResult`1[TReply])
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.NodeOperationOutcome ByRef, RegWeave.Core.IoResult ByRef, TReply ByRef)
+  Property Boolean HasReply
+  Property RegWeave.Core.IoResult Result
+  Property RegWeave.Core.NodeOperationOutcome Outcome
+  Property TReply Reply
+TYPE RegWeave.Core.NodeWriteReceipt`1 : System.Object
+  Property Boolean DispatchStarted
+  Property Int64 SessionGeneration
+  Property System.Collections.Generic.IReadOnlyList`1[TNode] Nodes
+  Property System.Guid EndpointInstanceId
+  Property System.Guid OperationId
+  Property System.Threading.Tasks.Task`1[System.Collections.Generic.IReadOnlyList`1[RegWeave.Core.NodeWriteResult]] Completion
+TYPE RegWeave.Core.NodeWriteResult : System.ValueType
+  Constructor Void .ctor(RegWeave.Core.OutputTransferOutcome, RegWeave.Core.IoResult)
+  Method Boolean Equals(RegWeave.Core.NodeWriteResult)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.OutputTransferOutcome ByRef, RegWeave.Core.IoResult ByRef)
+  Property RegWeave.Core.IoResult Result
+  Property RegWeave.Core.OutputTransferOutcome Outcome
+TYPE RegWeave.Core.OutputDeliveryMode : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.OutputDeliveryMode Cyclic = 1
+  Field RegWeave.Core.OutputDeliveryMode ExplicitCommit = 2
+  Field RegWeave.Core.OutputDeliveryMode OnChange = 0
+TYPE RegWeave.Core.OutputDeliveryPolicy : System.Object
+  Constructor Void .ctor(RegWeave.Core.OutputDeliveryMode, System.TimeSpan, RegWeave.Core.OutputRecoveryPolicy, RegWeave.Core.OutputOwnership, RegWeave.Core.OutputSemantics)
+  Method Boolean Equals(RegWeave.Core.OutputDeliveryPolicy)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Core.OutputDeliveryPolicy <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.OutputDeliveryMode ByRef, System.TimeSpan ByRef, RegWeave.Core.OutputRecoveryPolicy ByRef, RegWeave.Core.OutputOwnership ByRef, RegWeave.Core.OutputSemantics ByRef)
+  Property RegWeave.Core.OutputDeliveryMode Mode
+  Property RegWeave.Core.OutputDeliveryPolicy Command
+  Property RegWeave.Core.OutputDeliveryPolicy HeldState
+  Property RegWeave.Core.OutputOwnership Ownership
+  Property RegWeave.Core.OutputRecoveryPolicy Recovery
+  Property RegWeave.Core.OutputSemantics Semantics
+  Property System.TimeSpan Interval
+TYPE RegWeave.Core.OutputDeliveryState : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.OutputDeliveryState AwaitingRestage = 4
+  Field RegWeave.Core.OutputDeliveryState Pending = 1
+  Field RegWeave.Core.OutputDeliveryState Transferred = 3
+  Field RegWeave.Core.OutputDeliveryState Transferring = 2
+  Field RegWeave.Core.OutputDeliveryState Uninitialized = 0
+TYPE RegWeave.Core.OutputOwnership : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.OutputOwnership Exclusive = 0
+  Field RegWeave.Core.OutputOwnership Shared = 1
+TYPE RegWeave.Core.OutputRecoveryPolicy : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.OutputRecoveryPolicy ReplayLatest = 1
+  Field RegWeave.Core.OutputRecoveryPolicy RequireRestage = 0
+TYPE RegWeave.Core.OutputSemantics : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.OutputSemantics HeldState = 0
+  Field RegWeave.Core.OutputSemantics NonIdempotentCommand = 1
+TYPE RegWeave.Core.OutputTransferOutcome : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.OutputTransferOutcome DeliveryUncertain = 3
+  Field RegWeave.Core.OutputTransferOutcome FailedBeforeWrite = 2
+  Field RegWeave.Core.OutputTransferOutcome NotAttempted = 0
+  Field RegWeave.Core.OutputTransferOutcome Rejected = 4
+  Field RegWeave.Core.OutputTransferOutcome TransportSucceeded = 1
+TYPE RegWeave.Core.ReadPolicy : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.ReadPolicy Cached = 0
+  Field RegWeave.Core.ReadPolicy Desired = 2
+  Field RegWeave.Core.ReadPolicy Device = 3
+  Field RegWeave.Core.ReadPolicy Observed = 1
+TYPE RegWeave.Core.RegisterAccess : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.RegisterAccess ReadOnly = 0
+  Field RegWeave.Core.RegisterAccess ReadWrite = 2
+  Field RegWeave.Core.RegisterAccess WriteOnly = 1
+TYPE RegWeave.Core.RegisterAddress : System.ValueType
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaId, Int64)
+  Method Boolean Equals(RegWeave.Core.RegisterAddress)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterAreaId ByRef, Int64 ByRef)
+  Property Int64 UnitIndex
+  Property RegWeave.Core.RegisterAreaId Area
+TYPE RegWeave.Core.RegisterAddressingMode : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.RegisterAddressingMode Bit = 1
+  Field RegWeave.Core.RegisterAddressingMode Unit = 0
+TYPE RegWeave.Core.RegisterAreaCatalog : System.Object
+  Constructor Void .ctor()
+  Method Boolean TryGet(RegWeave.Core.RegisterAreaId, RegWeave.Core.RegisterAreaDescriptor ByRef)
+  Method Void Freeze()
+  Method Void Register(RegWeave.Core.RegisterAreaDescriptor)
+  Method Void RegisterRange(System.Collections.Generic.IEnumerable`1[RegWeave.Core.RegisterAreaDescriptor])
+  Property RegWeave.Core.RegisterAreaDescriptor Item [RegWeave.Core.RegisterAreaId]
+  Property System.Collections.Generic.IReadOnlyCollection`1[RegWeave.Core.RegisterAreaDescriptor] Areas
+TYPE RegWeave.Core.RegisterAreaDescriptor : System.Object
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaId, RegWeave.Core.RegisterAddressingMode, Int32, Int64, RegWeave.Core.RegisterAccess, RegWeave.Core.RegisterConsistency, Int32, Int32, Boolean, Boolean, RegWeave.Core.ByteOrder, RegWeave.Core.UnitOrder, RegWeave.Core.BitOrder, System.String)
+  Method Boolean Equals(RegWeave.Core.RegisterAreaDescriptor)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Core.RegisterAreaDescriptor <Clone>$()
+  Method RegWeave.Core.RegisterAreaDescriptor Bits(RegWeave.Core.RegisterAreaId, Int64)
+  Method RegWeave.Core.RegisterAreaDescriptor Bytes(RegWeave.Core.RegisterAreaId, Int64)
+  Method RegWeave.Core.RegisterAreaDescriptor ForNode(RegWeave.Core.RegisterAreaId, Int32, RegWeave.Core.RegisterAccess, RegWeave.Core.ByteOrder, RegWeave.Core.UnitOrder)
+  Method RegWeave.Core.RegisterAreaDescriptor Words(RegWeave.Core.RegisterAreaId, Int64)
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterAreaId ByRef, RegWeave.Core.RegisterAddressingMode ByRef, Int32 ByRef, Int64 ByRef, RegWeave.Core.RegisterAccess ByRef, RegWeave.Core.RegisterConsistency ByRef, Int32 ByRef, Int32 ByRef, Boolean ByRef, Boolean ByRef, RegWeave.Core.ByteOrder ByRef, RegWeave.Core.UnitOrder ByRef, RegWeave.Core.BitOrder ByRef, System.String ByRef)
+  Method Void Validate()
+  Property Boolean SupportsMaskWrite
+  Property Boolean SupportsNativeBitAccess
+  Property Int32 CyclicReadBoundaryUnits
+  Property Int32 MaxReadUnits
+  Property Int32 MaxWriteUnits
+  Property Int32 NativeUnitBits
+  Property Int32 UnitBytes
+  Property Int64 Capacity
+  Property RegWeave.Core.BitOrder BitOrder
+  Property RegWeave.Core.ByteOrder ByteOrder
+  Property RegWeave.Core.RegisterAccess Access
+  Property RegWeave.Core.RegisterAddressingMode Addressing
+  Property RegWeave.Core.RegisterAreaId Id
+  Property RegWeave.Core.RegisterConsistency Consistency
+  Property RegWeave.Core.UnitOrder UnitOrder
+  Property System.Nullable`1[RegWeave.Core.RegisterAreaId] CyclicReadRetryGroup
+  Property System.String Description
+TYPE RegWeave.Core.RegisterAreaId : System.ValueType
+  Constructor Void .ctor(System.String)
+  Method Boolean Equals(RegWeave.Core.RegisterAreaId)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef)
+  Property System.String Value
+TYPE RegWeave.Core.RegisterBinding : System.Object
+  Constructor Void .ctor(RegWeave.Core.RegisterAddress, RegWeave.Core.RegisterValueTypeId, RegWeave.Core.RegisterLayout, Int32, System.String, System.String)
+  Method Boolean Equals(RegWeave.Core.RegisterBinding)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method Int32 GetPhysicalByteCount(RegWeave.Core.RegisterAreaDescriptor)
+  Method Int32 GetPhysicalUnitCount(RegWeave.Core.RegisterAreaDescriptor)
+  Method RegWeave.Core.RegisterBinding <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterAddress ByRef, RegWeave.Core.RegisterValueTypeId ByRef, RegWeave.Core.RegisterLayout ByRef, Int32 ByRef, System.String ByRef, System.String ByRef)
+  Method Void ValidateAgainst(RegWeave.Core.RegisterAreaDescriptor, Boolean)
+  Property Boolean IsBitBinding
+  Property Boolean IsUInt16Slice
+  Property Int32 BitIndex
+  Property Int32 LogicalByteCount
+  Property Int32 PhysicalUnitCount
+  Property Int32 PhysicalUnitCountOverride
+  Property Int32 ValueBitCount
+  Property Int32 ValueBitOffset
+  Property Int32 ValueByteCountOverride
+  Property Int32 ValueByteOffset
+  Property RegWeave.Core.RegisterAddress Address
+  Property RegWeave.Core.RegisterLayout Layout
+  Property RegWeave.Core.RegisterValueTypeId ValueType
+  Property System.String Description
+  Property System.String Name
+TYPE RegWeave.Core.RegisterBitAddress : System.ValueType
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaId, Int64)
+  Method Boolean Equals(RegWeave.Core.RegisterBitAddress)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterAreaId ByRef, Int64 ByRef)
+  Property Int64 BitIndex
+  Property RegWeave.Core.RegisterAreaId Area
+TYPE RegWeave.Core.RegisterBitRange : System.ValueType
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaId, Int64, Int32)
+  Method Boolean Equals(RegWeave.Core.RegisterBitRange)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterAreaId ByRef, Int64 ByRef, Int32 ByRef)
+  Property Int32 BitCount
+  Property Int64 EndExclusive
+  Property Int64 StartBit
+  Property RegWeave.Core.RegisterAreaId Area
+TYPE RegWeave.Core.RegisterBlockDesired : System.ValueType
+  Constructor Void .ctor(Boolean, Int64, Int64, Boolean, Boolean, RegWeave.Core.RegisterCommitResult)
+  Method Boolean Equals(RegWeave.Core.RegisterBlockDesired)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(Boolean ByRef, Int64 ByRef, Int64 ByRef, Boolean ByRef, Boolean ByRef, RegWeave.Core.RegisterCommitResult ByRef)
+  Property Boolean CommitInProgress
+  Property Boolean HasPending
+  Property Boolean HasValue
+  Property Int64 Revision
+  Property Int64 TransferredRevision
+  Property RegWeave.Core.RegisterCommitResult LastTransfer
+TYPE RegWeave.Core.RegisterCommitOutcome : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.RegisterCommitOutcome DeliveryUncertain = 3
+  Field RegWeave.Core.RegisterCommitOutcome NotAttempted = 0
+  Field RegWeave.Core.RegisterCommitOutcome Partial = 2
+  Field RegWeave.Core.RegisterCommitOutcome Rejected = 4
+  Field RegWeave.Core.RegisterCommitOutcome TransportSucceeded = 1
+TYPE RegWeave.Core.RegisterCommitResult : System.ValueType
+  Constructor Void .ctor(System.Guid, System.String, Int64, RegWeave.Core.RegisterRange, RegWeave.Core.RegisterCommitOutcome, Int32, RegWeave.Core.IoResult, Boolean, System.Nullable`1[System.DateTimeOffset])
+  Method Boolean Equals(RegWeave.Core.RegisterCommitResult)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Guid ByRef, System.String ByRef, Int64 ByRef, RegWeave.Core.RegisterRange ByRef, RegWeave.Core.RegisterCommitOutcome ByRef, Int32 ByRef, RegWeave.Core.IoResult ByRef, Boolean ByRef, System.Nullable`1[System.DateTimeOffset] ByRef)
+  Property Boolean IsFinal
+  Property Int32 ConfirmedUnits
+  Property Int64 Revision
+  Property RegWeave.Core.IoResult Result
+  Property RegWeave.Core.RegisterCommitOutcome Outcome
+  Property RegWeave.Core.RegisterRange Range
+  Property System.Guid EndpointInstanceId
+  Property System.Nullable`1[System.DateTimeOffset] CompletedAt
+  Property System.String SignalId
+TYPE RegWeave.Core.RegisterConsistency : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.RegisterConsistency BestEffort = 4
+  Field RegWeave.Core.RegisterConsistency BlockAtomic = 1
+  Field RegWeave.Core.RegisterConsistency HandshakeRequired = 3
+  Field RegWeave.Core.RegisterConsistency SnapshotRequired = 2
+  Field RegWeave.Core.RegisterConsistency UnitAtomic = 0
+TYPE RegWeave.Core.RegisterDefinitionCatalog : System.Object
+  Constructor Void .ctor(System.Collections.Generic.IEnumerable`1[RegWeave.Core.IRegisterDefinition], System.Collections.Generic.IEnumerable`1[System.Collections.Generic.KeyValuePair`2[System.String,System.String]])
+  Method Boolean TryGet(System.String, RegWeave.Core.IRegisterDefinition ByRef)
+  Method RegWeave.Core.IRegisterDefinition Get(System.String)
+  Method RegWeave.Core.RegisterDefinition`1[System.Byte[]] CreatePacket(System.String, System.Collections.Generic.IEnumerable`1[RegWeave.Core.IRegisterDefinition], RegWeave.Core.RegisterDefinition`1[System.Byte[]])
+  Method RegWeave.Core.RegisterDefinition`1[System.Byte[]] GetPayload(System.String, System.String, RegWeave.Core.RegisterAccess)
+  Method RegWeave.Core.RegisterDefinition`1[T] Get[T](System.String)
+  Method Void ValidateAgainst(RegWeave.Core.RegisterAreaCatalog)
+  Method Void ValidateDisjoint(System.Collections.Generic.IEnumerable`1[RegWeave.Core.IRegisterDefinition])
+  Property System.Collections.Generic.IReadOnlyList`1[RegWeave.Core.IRegisterDefinition] Definitions
+TYPE RegWeave.Core.RegisterDefinition`1 : System.Object
+  Constructor Void .ctor(System.String, RegWeave.Core.RegisterBinding, RegWeave.Core.RegisterAccess, System.String, System.String)
+  Method RegWeave.Core.RegisterDefinition`1[System.Boolean] Bit(Int32)
+  Method Void ValidateAgainst(RegWeave.Core.RegisterAreaCatalog)
+  Property RegWeave.Core.RegisterAccess Access
+  Property RegWeave.Core.RegisterBinding Binding
+  Property System.String DisplayName
+  Property System.String Group
+  Property System.String Id
+  Property System.Type ClrType
+TYPE RegWeave.Core.RegisterDirectReadReceipt`1 : System.Object
+  Property RegWeave.Core.RegisterDirectReadResult`1[T] Result
+  Property System.Threading.Tasks.Task`1[RegWeave.Core.RegisterDirectReadResult`1[T]] Completion
+TYPE RegWeave.Core.RegisterDirectReadResult`1 : System.ValueType
+  Property Boolean HasValue
+  Property Boolean IsFinal
+  Property Int32 ConfirmedUnits
+  Property Int32 RequestedUnits
+  Property RegWeave.Core.IoResult Result
+  Property RegWeave.Core.SignalQuality Quality
+  Property System.Guid EndpointInstanceId
+  Property System.Guid OperationId
+  Property System.Nullable`1[System.DateTimeOffset] CompletedAt
+  Property System.String SignalId
+  Property T Value
+TYPE RegWeave.Core.RegisterLayout : System.ValueType
+  Constructor Void .ctor(Int32, Int32, RegWeave.Core.ByteOrder, RegWeave.Core.UnitOrder, RegWeave.Core.BitOrder)
+  Method Boolean Equals(RegWeave.Core.RegisterLayout)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Core.RegisterLayout ForNative(RegWeave.Core.RegisterAreaDescriptor, RegWeave.Core.RegisterValueKind, System.Nullable`1[System.Int32])
+  Method System.String ToString()
+  Method Void Deconstruct(Int32 ByRef, Int32 ByRef, RegWeave.Core.ByteOrder ByRef, RegWeave.Core.UnitOrder ByRef, RegWeave.Core.BitOrder ByRef)
+  Property Boolean IsValid
+  Property Int32 NativeUnitBits
+  Property Int32 PhysicalByteCount
+  Property Int32 UnitBytes
+  Property Int32 UnitCount
+  Property RegWeave.Core.BitOrder BitOrder
+  Property RegWeave.Core.ByteOrder ByteOrder
+  Property RegWeave.Core.UnitOrder UnitOrder
+TYPE RegWeave.Core.RegisterMonitor : System.Object
+  Constructor Void .ctor(RegWeave.Core.RegisterBinding, RegWeave.Core.MonitorMode, System.TimeSpan)
+  Method Boolean Equals(RegWeave.Core.RegisterMonitor)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Core.RegisterMonitor <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterBinding ByRef, RegWeave.Core.MonitorMode ByRef, System.TimeSpan ByRef)
+  Property RegWeave.Core.MonitorMode Mode
+  Property RegWeave.Core.RegisterBinding Binding
+  Property System.TimeSpan Interval
+TYPE RegWeave.Core.RegisterRange : System.ValueType
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaId, Int64, Int32)
+  Method Boolean Equals(RegWeave.Core.RegisterRange)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterAreaId ByRef, Int64 ByRef, Int32 ByRef)
+  Property Int32 UnitCount
+  Property Int64 EndExclusive
+  Property Int64 StartUnit
+  Property RegWeave.Core.RegisterAreaId Area
+TYPE RegWeave.Core.RegisterTransportCapabilities : System.Object
+  Constructor Void .ctor(Boolean, Boolean, Boolean, Boolean, Boolean, Boolean, Int32, Int32, Int32)
+  Method Boolean Equals(RegWeave.Core.RegisterTransportCapabilities)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Core.RegisterTransportCapabilities <Clone>$()
+  Method System.String ToString()
+  Method Void Deconstruct(Boolean ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef, Int32 ByRef, Int32 ByRef, Int32 ByRef)
+  Property Boolean OpenVerifiesPeer
+  Property Boolean ProbeVerifiesPeer
+  Property Boolean RequiresSingleThreadNativeAccess
+  Property Boolean SupportsBitRead
+  Property Boolean SupportsBitWrite
+  Property Boolean SupportsNativeMaskWrite
+  Property Boolean SupportsUnitRead
+  Property Boolean SupportsUnitWrite
+  Property Int32 AutomaticRecoveryAfterFailures
+  Property Int32 RecommendedMaxReadUnits
+  Property Int32 RecommendedMaxWriteUnits
+TYPE RegWeave.Core.RegisterValueKind : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.RegisterValueKind Ascii = 11
+  Field RegWeave.Core.RegisterValueKind Bit = 0
+  Field RegWeave.Core.RegisterValueKind Bytes = 12
+  Field RegWeave.Core.RegisterValueKind DateTime = 13
+  Field RegWeave.Core.RegisterValueKind Int16 = 3
+  Field RegWeave.Core.RegisterValueKind Int32 = 5
+  Field RegWeave.Core.RegisterValueKind Int64 = 7
+  Field RegWeave.Core.RegisterValueKind Int8 = 1
+  Field RegWeave.Core.RegisterValueKind Real32 = 9
+  Field RegWeave.Core.RegisterValueKind Real64 = 10
+  Field RegWeave.Core.RegisterValueKind UInt16 = 4
+  Field RegWeave.Core.RegisterValueKind UInt32 = 6
+  Field RegWeave.Core.RegisterValueKind UInt64 = 8
+  Field RegWeave.Core.RegisterValueKind UInt8 = 2
+TYPE RegWeave.Core.RegisterValueTypeId : System.ValueType
+  Constructor Void .ctor(System.String)
+  Method Boolean Equals(RegWeave.Core.RegisterValueTypeId)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(System.String ByRef)
+  Property System.String Value
+TYPE RegWeave.Core.RegisterWriteReceipt : System.Object
+  Property RegWeave.Core.RegisterCommitResult Result
+  Property System.Threading.Tasks.Task`1[RegWeave.Core.RegisterCommitResult] Completion
+TYPE RegWeave.Core.SignalExtensions : System.Object
+  Method Boolean IsRequested(RegWeave.Core.IOutputSignal`1[System.Boolean])
+  Method Boolean TryGetValue[T](RegWeave.Core.ICachedSignal`1[T], T ByRef)
+  Method RegWeave.Core.ICachedSignal`1[TResult] Map[TSource,TResult](RegWeave.Core.ICachedSignal`1[TSource], System.Func`2[TSource,TResult], Int32)
+  Method RegWeave.Core.ICachedSignal`1[T] Map[T](RegWeave.Core.ICachedSignal`1[System.Byte[]], RegWeave.Codecs.IPayloadCodec`1[T], Int32)
+  Method RegWeave.Core.IObservableSignal`1[TResult] Map[TSource,TResult](RegWeave.Core.IObservableSignal`1[TSource], System.Func`2[TSource,TResult], Int32)
+  Method RegWeave.Core.IObservableSignal`1[T] Map[T](RegWeave.Core.IObservableSignal`1[System.Byte[]], RegWeave.Codecs.IPayloadCodec`1[T], Int32)
+  Method RegWeave.Core.SignalSample`1[System.ReadOnlyMemory`1[System.Byte]] ReadSnapshot(RegWeave.Runtime.InputSignal`1[System.Byte[]], System.Memory`1[System.Byte])
+  Method RegWeave.Core.SignalSample`1[T] ReadSnapshot[T](RegWeave.Core.ICachedSignal`1[T])
+  Method RegWeave.Core.SignalStageResult StagePayload[T](RegWeave.Core.IOutputSignal`1[System.Byte[]], T, RegWeave.Codecs.IPayloadCodec`1[T])
+  Method System.IObservable`1[RegWeave.Core.SignalSample`1[T]] ObserveUpdates[T](RegWeave.Core.IObservableSignal`1[T], Int32, Int64)
+  Method System.IObservable`1[RegWeave.Core.SignalSample`1[T]] Observe[T](RegWeave.Core.IObservableSignal`1[T], Int64)
+  Method System.Nullable`1[T] GetValueOrNull[T](RegWeave.Core.ICachedSignal`1[T])
+  Method T GetValueOrThrow[T](RegWeave.Core.ICachedSignal`1[T])
+TYPE RegWeave.Core.SignalObservationSource : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.SignalObservationSource Mixed = 3
+  Field RegWeave.Core.SignalObservationSource None = 0
+  Field RegWeave.Core.SignalObservationSource ReadBack = 1
+  Field RegWeave.Core.SignalObservationSource WriteEcho = 2
+TYPE RegWeave.Core.SignalQuality : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.SignalQuality CommunicationError = 3
+  Field RegWeave.Core.SignalQuality Disconnected = 4
+  Field RegWeave.Core.SignalQuality Good = 1
+  Field RegWeave.Core.SignalQuality InvalidData = 5
+  Field RegWeave.Core.SignalQuality Stale = 2
+  Field RegWeave.Core.SignalQuality Uncertain = 6
+  Field RegWeave.Core.SignalQuality Uninitialized = 0
+TYPE RegWeave.Core.SignalSample`1 : System.ValueType
+  Method Boolean TryGetValue(T ByRef)
+  Method RegWeave.Core.SignalSample`1[T] FromReadBack(T, System.DateTimeOffset, System.TimeSpan, Int64, RegWeave.Core.SignalQuality)
+  Method RegWeave.Core.SignalSample`1[T] Unavailable(RegWeave.Core.SignalQuality)
+  Method RegWeave.Core.SignalSample`1[T] VerifiedUnchanged(System.DateTimeOffset, System.TimeSpan, Int64)
+  Method RegWeave.Core.SignalSample`1[T] WithContinuity(RegWeave.Core.SignalUpdateKind, System.Nullable`1[System.UInt64], System.Nullable`1[System.UInt64])
+  Method RegWeave.Core.SignalSample`1[T] WithSourceMetadata(System.Nullable`1[System.DateTimeOffset], System.Nullable`1[System.DateTimeOffset], System.Nullable`1[System.Int64])
+  Property Boolean HasValue
+  Property Boolean IsGood
+  Property Boolean IsSinglePublication
+  Property Int64 OldestVersion
+  Property Int64 Version
+  Property RegWeave.Core.SignalObservationSource Source
+  Property RegWeave.Core.SignalQuality Quality
+  Property RegWeave.Core.SignalUpdateKind UpdateKind
+  Property System.Nullable`1[System.DateTimeOffset] ObservedAt
+  Property System.Nullable`1[System.DateTimeOffset] ServerTimestamp
+  Property System.Nullable`1[System.DateTimeOffset] SourceTimestamp
+  Property System.Nullable`1[System.DateTimeOffset] UpdatedAt
+  Property System.Nullable`1[System.Int64] NativeStatusCode
+  Property System.Nullable`1[System.TimeSpan] Age
+  Property System.Nullable`1[System.UInt64] SourceEpoch
+  Property System.Nullable`1[System.UInt64] SourceSequence
+  Property T Value
+TYPE RegWeave.Core.SignalStageResult : System.ValueType
+  Constructor Void .ctor(System.Guid, System.String, Int64, RegWeave.Core.StageAcceptance)
+  Method Boolean Equals(RegWeave.Core.SignalStageResult)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Guid ByRef, System.String ByRef, Int64 ByRef, RegWeave.Core.StageAcceptance ByRef)
+  Property Int64 Revision
+  Property RegWeave.Core.StageAcceptance Acceptance
+  Property System.Guid EndpointInstanceId
+  Property System.String SignalId
+TYPE RegWeave.Core.SignalUpdateKind : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.SignalUpdateKind Coalesced = 64
+  Field RegWeave.Core.SignalUpdateKind DataLoss = 4
+  Field RegWeave.Core.SignalUpdateKind Initial = 1
+  Field RegWeave.Core.SignalUpdateKind Replay = 8
+  Field RegWeave.Core.SignalUpdateKind Resynchronized = 2
+  Field RegWeave.Core.SignalUpdateKind SchemaChanged = 16
+  Field RegWeave.Core.SignalUpdateKind Value = 0
+  Field RegWeave.Core.SignalUpdateKind VerifiedUnchanged = 32
+TYPE RegWeave.Core.SignalWriteGuard : System.Object
+  Method Boolean IsCurrent()
+  Method Boolean IsFor[T](RegWeave.Core.IOutputSignal`1[T])
+TYPE RegWeave.Core.SignalWriteResult : System.ValueType
+  Constructor Void .ctor(System.Guid, System.String, Int64, RegWeave.Core.OutputTransferOutcome, RegWeave.Core.IoResult, System.Nullable`1[System.DateTimeOffset])
+  Method Boolean Equals(RegWeave.Core.SignalWriteResult)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Guid ByRef, System.String ByRef, Int64 ByRef, RegWeave.Core.OutputTransferOutcome ByRef, RegWeave.Core.IoResult ByRef, System.Nullable`1[System.DateTimeOffset] ByRef)
+  Property Int64 Revision
+  Property RegWeave.Core.IoResult Result
+  Property RegWeave.Core.OutputTransferOutcome Outcome
+  Property System.Guid EndpointInstanceId
+  Property System.Nullable`1[System.DateTimeOffset] CompletedAt
+  Property System.String SignalId
+TYPE RegWeave.Core.StageAcceptance : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.StageAcceptance Staged = 0
+  Field RegWeave.Core.StageAcceptance Unchanged = 1
+TYPE RegWeave.Core.UnitOrder : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.UnitOrder HighUnitFirst = 1
+  Field RegWeave.Core.UnitOrder LowUnitFirst = 0
+TYPE RegWeave.Core.WritePolicy : System.Enum
+  Field Int32 value__
+  Field RegWeave.Core.WritePolicy Stage = 0
+  Field RegWeave.Core.WritePolicy WriteThrough = 1
+TYPE RegWeave.Devices.ControllerDevice : System.Object
+  Constructor Void .ctor(System.String, RegWeave.Core.RegisterAreaCatalog, RegWeave.Core.IRegisterTransport, System.Nullable`1[System.TimeSpan])
+  Constructor Void .ctor(System.String, RegWeave.Core.RegisterAreaCatalog, RegWeave.Core.IRegisterTransport, System.Nullable`1[System.TimeSpan], RegWeave.Runtime.ControllerRuntimeOptions)
+  Method Boolean ReadBit(RegWeave.Core.RegisterBinding, RegWeave.Core.ReadPolicy)
+  Method Int32 Start()
+  Method Int32 Stop()
+  Method RegWeave.Core.RegisterBinding Bind(RegWeave.Core.RegisterAreaId, Int64, RegWeave.Core.RegisterValueTypeId, System.Nullable`1[RegWeave.Core.RegisterLayout], Int32, System.String, System.String, Int32, Int32, Int32, Int32)
+  Method RegWeave.Core.RegisterDefinition`1[T] Define[T](System.String, RegWeave.Core.RegisterAreaId, Int64, System.Nullable`1[RegWeave.Core.RegisterAccess], System.Nullable`1[RegWeave.Core.RegisterLayout])
+  Method RegWeave.Core.RegisterValueKind ValueKind(RegWeave.Core.RegisterValueTypeId)
+  Method RegWeave.Devices.ControllerDevice ConfigureBindings(System.TimeSpan, System.TimeSpan)
+  Method RegWeave.Runtime.InputSignal`1[System.Byte[]] ObserveWindow(System.String, RegWeave.Core.RegisterBinding, System.TimeSpan)
+  Method RegWeave.Runtime.InputSignal`1[T] Input[T](RegWeave.Core.RegisterDefinition`1[T])
+  Method RegWeave.Runtime.InputSignal`1[T] Input[T](RegWeave.Core.RegisterDefinition`1[T], System.TimeSpan, System.TimeSpan)
+  Method RegWeave.Runtime.OutputSignal`1[T] Output[T](RegWeave.Core.RegisterDefinition`1[T], RegWeave.Core.OutputDeliveryPolicy)
+  Method RegWeave.Runtime.RegisterOutputBlock OutputBlock(RegWeave.Core.RegisterDefinition`1[System.Byte[]])
+  Method System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task WaitForReadyAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task`1[RegWeave.Core.RegisterDirectReadReceipt`1[T]] ReadAsync[T](RegWeave.Core.RegisterDefinition`1[T], System.Threading.CancellationToken)
+  Method System.Threading.Tasks.ValueTask DisposeAsync()
+  Method T Read[T](RegWeave.Core.RegisterBinding, RegWeave.Core.ReadPolicy)
+  Method Void AddMonitor(RegWeave.Core.RegisterMonitor)
+  Method Void AddMonitors(System.Collections.Generic.IEnumerable`1[RegWeave.Core.RegisterMonitor])
+  Method Void Dispose()
+  Method Void Seal()
+  Method Void SetSimulatedValue[T](RegWeave.Core.RegisterDefinition`1[T], T)
+  Method Void WriteBit(RegWeave.Core.RegisterBinding, Boolean, RegWeave.Core.WritePolicy)
+  Method Void Write[T](RegWeave.Core.RegisterBinding, T, RegWeave.Core.WritePolicy)
+  Property Boolean IsConnected
+  Property Boolean IsSealed
+  Property Boolean IsSimulation
+  Property RegWeave.Core.ConnectionHealthSnapshot Health
+  Property RegWeave.Core.ConnectionState State
+  Property RegWeave.Core.RegisterAreaCatalog Areas
+  Property RegWeave.Runtime.ControllerRuntime Runtime
+  Property RegWeave.Runtime.RegisterShadowStore Store
+  Property System.Guid EndpointInstanceId
+  Property System.String Name
+TYPE RegWeave.Runtime.ControllerOperationCanceledException : System.OperationCanceledException
+  Constructor Void .ctor(Boolean, System.Threading.CancellationToken)
+  Property Boolean ExecutionStarted
+TYPE RegWeave.Runtime.ControllerOperationTimeoutException : System.TimeoutException
+  Constructor Void .ctor(Boolean)
+  Property Boolean ExecutionStarted
+TYPE RegWeave.Runtime.ControllerRuntime : System.Object
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaCatalog, RegWeave.Core.IRegisterTransport, System.Nullable`1[System.TimeSpan], System.Nullable`1[System.TimeSpan], RegWeave.Runtime.ControllerRuntimeOptions)
+  Method Boolean CanWriteDiagnostic(RegWeave.Core.IRegisterDefinition)
+  Method Boolean ReadBit(RegWeave.Core.RegisterBinding, RegWeave.Core.ReadPolicy)
+  Method Byte[] ReadRaw(RegWeave.Core.RegisterRange)
+  Method Byte[] ReadRawBits(RegWeave.Core.RegisterBitRange)
+  Method Int32 Start()
+  Method Int32 Stop()
+  Method RegWeave.Runtime.InputSignal`1[T] BindInput[T](RegWeave.Core.RegisterDefinition`1[T], System.TimeSpan)
+  Method RegWeave.Runtime.OutputSignal`1[T] BindCommand[T](RegWeave.Core.RegisterDefinition`1[T], RegWeave.Core.OutputOwnership, System.Nullable`1[System.TimeSpan])
+  Method RegWeave.Runtime.OutputSignal`1[T] BindOutput[T](RegWeave.Core.RegisterDefinition`1[T], RegWeave.Core.OutputDeliveryPolicy, System.Nullable`1[System.TimeSpan])
+  Method RegWeave.Runtime.RangeFailureDiagnostics GetRangeFailureDiagnostics()
+  Method RegWeave.Runtime.RegisterOutputBlock BindOutputBlock(RegWeave.Core.RegisterDefinition`1[System.Byte[]])
+  Method System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task WaitForReadyAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task`1[RegWeave.Core.IoResult] WriteDiagnosticAsync(RegWeave.Core.IRegisterDefinition, System.Object, System.Threading.CancellationToken)
+  Method System.Threading.Tasks.ValueTask DisposeAsync()
+  Method T Read[T](RegWeave.Core.RegisterBinding, RegWeave.Core.ReadPolicy)
+  Method Void AddMonitor(RegWeave.Core.RegisterMonitor)
+  Method Void AddMonitors(System.Collections.Generic.IEnumerable`1[RegWeave.Core.RegisterMonitor])
+  Method Void BeginStop()
+  Method Void CompleteBindings()
+  Method Void Dispose()
+  Method Void ReadCached(RegWeave.Core.RegisterBinding, System.Span`1[System.Byte])
+  Method Void ReadDesired(RegWeave.Core.RegisterBinding, System.Span`1[System.Byte])
+  Method Void ReadObserved(RegWeave.Core.RegisterBinding, System.Span`1[System.Byte])
+  Method Void SetDiagnosticMode(Boolean)
+  Method Void SetSimulatedValue[T](RegWeave.Core.RegisterDefinition`1[T], T)
+  Method Void WriteBit(RegWeave.Core.RegisterBinding, Boolean, RegWeave.Core.WritePolicy)
+  Method Void WriteRaw(RegWeave.Core.RegisterRange, System.ReadOnlySpan`1[System.Byte], Boolean)
+  Method Void WriteRawBits(RegWeave.Core.RegisterBitRange, System.ReadOnlySpan`1[System.Byte], Boolean)
+  Method Void Write[T](RegWeave.Core.RegisterBinding, T, RegWeave.Core.WritePolicy)
+  Property Boolean HasStarted
+  Property Boolean IsConnected
+  Property Boolean IsDiagnosticMode
+  Property Boolean IsDisposed
+  Property Boolean IsSimulation
+  Property Int32 CommandQueueCapacity
+  Property Int32 OutstandingCommandCount
+  Property Int32 PendingCommandCount
+  Property Int32 WaitingCommandCount
+  Property Int64 AddressFailureCount
+  Property Int64 CommandQueueHighWaterMark
+  Property Int64 CyclicReadTimeoutDeferralCount
+  Property Int64 DirectOperationTimeoutCount
+  Property Int64 DirectTimeoutAfterDispatchCount
+  Property Int64 DirectTimeoutBeforeDispatchCount
+  Property Int64 EmptyScanPassCount
+  Property Int64 ImmediatePassCount
+  Property Int64 MissedScanPeriods
+  Property Int64 ProviderReadCount
+  Property Int64 ProviderWriteCount
+  Property Int64 RejectedCommandCount
+  Property Int64 RejectedSignalWriteCount
+  Property Int64 ScanCount
+  Property Int64 TimedWakeCount
+  Property Int64 UncertainSignalWriteCount
+  Property Int64 WorkSignalWakeCount
+  Property RegWeave.Core.ConnectionHealthSnapshot Health
+  Property RegWeave.Runtime.RegisterScanPlan ScanPlan
+  Property RegWeave.Runtime.RegisterShadowStore Store
+  Property RegWeave.Runtime.TransportCleanupException CleanupFailure
+  Property System.Guid EndpointInstanceId
+  Property System.Nullable`1[RegWeave.Core.IoResult] LastAddressFailure
+  Property System.TimeSpan HealthProbeInterval
+  Property System.TimeSpan MaximumCommandDuration
+  Property System.TimeSpan MaximumScanDuration
+  Property System.TimeSpan MaximumScanLateness
+  Property System.TimeSpan MaximumWakeLateness
+  Property System.TimeSpan ScanInterval
+  Property System.TimeSpan ShutdownTimeout
+TYPE RegWeave.Runtime.ControllerRuntimeOptions : System.Object
+  Constructor Void .ctor()
+  Method Boolean Equals(RegWeave.Runtime.ControllerRuntimeOptions)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Runtime.ControllerRuntimeOptions <Clone>$()
+  Method System.String ToString()
+  Property Double ReconnectJitterRatio
+  Property Int32 CommandQueueCapacity
+  Property Int32 MaxCommandsPerCycle
+  Property Int32 MaxCommitBytes
+  Property Int32 MaxCommitRequests
+  Property Int32 MaxDirectReadBytes
+  Property Int32 MaxDirectReadRequests
+  Property Int32 MaxOutputTransfersPerCycle
+  Property Int32 MaxOutstandingCommands
+  Property Int32 RangeFailureDiagnosticsCapacity
+  Property System.Func`2[RegWeave.Core.IoResult,System.Boolean] ShouldRetryConnection
+  Property System.String MetricsEndpointName
+  Property System.TimeProvider TimeProvider
+  Property System.TimeSpan AutomaticOutputAddressRetryInterval
+  Property System.TimeSpan CommandProcessingBudget
+  Property System.TimeSpan CyclicReadAddressRetryInterval
+  Property System.TimeSpan CyclicReadTimeoutRetryInterval
+  Property System.TimeSpan CyclicReadTimeoutRetryMaximumInterval
+  Property System.TimeSpan DirectOperationTimeout
+  Property System.TimeSpan ReconnectInitialDelay
+  Property System.TimeSpan ReconnectMaximumDelay
+  Property System.TimeSpan ShutdownTimeout
+TYPE RegWeave.Runtime.IControllerDevice : 
+  Method Boolean ReadBit(RegWeave.Core.RegisterBinding, RegWeave.Core.ReadPolicy)
+  Method Int32 Start()
+  Method Int32 Stop()
+  Method RegWeave.Core.RegisterBinding Bind(RegWeave.Core.RegisterAreaId, Int64, RegWeave.Core.RegisterValueTypeId, System.Nullable`1[RegWeave.Core.RegisterLayout], Int32, System.String, System.String, Int32, Int32, Int32, Int32)
+  Method RegWeave.Core.RegisterDefinition`1[T] Define[T](System.String, RegWeave.Core.RegisterAreaId, Int64, System.Nullable`1[RegWeave.Core.RegisterAccess], System.Nullable`1[RegWeave.Core.RegisterLayout])
+  Method T Read[T](RegWeave.Core.RegisterBinding, RegWeave.Core.ReadPolicy)
+  Method Void AddMonitor(RegWeave.Core.RegisterMonitor)
+  Method Void AddMonitors(System.Collections.Generic.IEnumerable`1[RegWeave.Core.RegisterMonitor])
+  Method Void Seal()
+  Method Void WriteBit(RegWeave.Core.RegisterBinding, Boolean, RegWeave.Core.WritePolicy)
+  Method Void Write[T](RegWeave.Core.RegisterBinding, T, RegWeave.Core.WritePolicy)
+  Property Boolean IsConnected
+  Property RegWeave.Core.ConnectionHealthSnapshot Health
+  Property RegWeave.Core.RegisterAreaCatalog Areas
+  Property RegWeave.Runtime.ControllerRuntime Runtime
+  Property RegWeave.Runtime.RegisterShadowStore Store
+  Property System.String Name
+TYPE RegWeave.Runtime.IInputSignalBinder : 
+  Method RegWeave.Runtime.InputSignal`1[T] Input[T](RegWeave.Core.RegisterDefinition`1[T])
+  Method RegWeave.Runtime.InputSignal`1[T] Input[T](RegWeave.Core.RegisterDefinition`1[T], System.TimeSpan, System.TimeSpan)
+TYPE RegWeave.Runtime.ISignalBinder : 
+  Method RegWeave.Runtime.OutputSignal`1[T] Output[T](RegWeave.Core.RegisterDefinition`1[T], RegWeave.Core.OutputDeliveryPolicy)
+  Method RegWeave.Runtime.RegisterOutputBlock OutputBlock(RegWeave.Core.RegisterDefinition`1[System.Byte[]])
+  Property Boolean HasStarted
+  Property Boolean IsSealed
+TYPE RegWeave.Runtime.InputSignal`1 : System.Object
+  Method Boolean TryRead(RegWeave.Core.SignalSample`1[T] ByRef)
+  Method RegWeave.Runtime.InputSignal`1[System.Boolean] Bit(Int64, Int32)
+  Method System.IDisposable Subscribe(System.IObserver`1[RegWeave.Core.SignalSample`1[T]])
+  Method System.Threading.Tasks.Task`1[RegWeave.Core.RegisterDirectReadReceipt`1[T]] ReadAsync(System.Threading.CancellationToken)
+  Property RegWeave.Core.ISignalGeneration Acquisition
+  Property RegWeave.Core.RegisterDefinition`1[T] Definition
+  Property System.Guid EndpointInstanceId
+  Property System.String SignalId
+  Property System.TimeSpan FreshnessThreshold
+TYPE RegWeave.Runtime.NodeSessionOptions : System.Object
+  Constructor Void .ctor()
+  Method Boolean Equals(RegWeave.Runtime.NodeSessionOptions)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method RegWeave.Runtime.NodeSessionOptions <Clone>$()
+  Method System.String ToString()
+  Property Int32 MaximumBatchSize
+  Property Int32 MaximumConcurrentRequests
+  Property Int32 MaximumOutstandingRequests
+  Property Int32 MaximumSubscriptionItems
+  Property Int32 MaximumValueBytes
+  Property Int64 MaximumCachedInputBytes
+  Property Int64 MaximumOutstandingBytes
+  Property Int64 MaximumStagedOutputBytes
+  Property System.String MetricsEndpointName
+  Property System.TimeProvider TimeProvider
+TYPE RegWeave.Runtime.NodeSession`1 : System.Object
+  Constructor Void .ctor(RegWeave.Core.INodeTransport`1[TNode], RegWeave.Runtime.NodeSessionOptions)
+  Method Boolean TryGetInputSamplingInterval(System.String, System.TimeSpan ByRef, System.Nullable`1[System.TimeSpan] ByRef)
+  Method RegWeave.Core.IObservableSignal`1[T] Input[T](System.String, TNode, System.TimeSpan, System.TimeProvider, System.Nullable`1[System.TimeSpan], System.Nullable`1[System.Int32])
+  Method RegWeave.Core.IObservableSignal`1[T] PolledInput[T](System.String, TNode, System.TimeSpan, System.TimeSpan, System.TimeProvider, System.Nullable`1[System.Int32])
+  Method RegWeave.Core.IOutputSignal`1[T] Output[T](System.String, TNode, System.Func`2[T,T])
+  Method RegWeave.Core.NodeOperationReceipt`1[TReply] SubmitOperation[TRequest,TReply](TNode, TRequest, System.TimeSpan, System.Nullable`1[System.Int32], System.Func`2[TRequest,TRequest], System.Threading.CancellationToken)
+  Method RegWeave.Core.NodeWriteReceipt`1[TNode] SubmitWrite[T](System.ReadOnlySpan`1[TNode], System.ReadOnlySpan`1[T], System.Func`2[T,T], System.Threading.CancellationToken)
+  Method System.Collections.Generic.IAsyncEnumerable`1[RegWeave.Core.SignalSample`1[T]] ObserveAsync[T](TNode, System.Threading.CancellationToken, System.Nullable`1[System.Int32])
+  Method System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task WaitForReadyAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task`1[System.Collections.Generic.IReadOnlyList`1[RegWeave.Core.SignalSample`1[T]]] ReadAsync[T](System.ReadOnlySpan`1[TNode], System.Threading.CancellationToken, System.Nullable`1[System.Int32])
+  Method System.Threading.Tasks.ValueTask DisposeAsync()
+  Property Int32 ActiveAcquisitionGroupCount
+  Property Int32 ActiveSubscriptionCount
+  Property Int32 MaximumBatchSize
+  Property Int32 MaximumConcurrentRequests
+  Property Int32 MaximumSubscriptions
+  Property Int32 OutstandingCount
+  Property Int32 OutstandingRequestCount
+  Property Int64 CachedInputPayloadBytes
+  Property Int64 OutstandingPayloadBytes
+  Property Int64 PeakOutstandingPayloadBytes
+  Property Int64 RecoveryCount
+  Property Int64 RejectedRequestCount
+  Property Int64 StagedOutputPayloadBytes
+  Property RegWeave.Core.ConnectionState State
+  Property RegWeave.Core.NodeOperationLimits EffectiveLimits
+  Property System.Guid EndpointInstanceId
+  Property System.Threading.Tasks.Task InputCompletion
+  Property System.TimeSpan MaximumRecoveryDuration
+TYPE RegWeave.Runtime.OutputEpoch : System.ValueType
+  Property Int64 Value
+  Property System.Guid EndpointInstanceId
+TYPE RegWeave.Runtime.OutputSignal`1 : System.Object
+  Method Boolean TryGetTransfer(RegWeave.Core.SignalStageResult, RegWeave.Core.SignalWriteResult ByRef)
+  Method Boolean TryReadDesired(RegWeave.Core.DesiredSignalSample`1[T] ByRef)
+  Method RegWeave.Core.SignalStageResult Stage(T)
+  Method RegWeave.Core.SignalStageResult Stage(T, Boolean)
+  Method RegWeave.Core.SignalStageResult Stage(T, Boolean, RegWeave.Runtime.OutputEpoch)
+  Method RegWeave.Runtime.OutputEpoch CaptureStageEpoch()
+  Method System.Threading.Tasks.Task`1[RegWeave.Core.RegisterWriteReceipt] CommitAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task`1[RegWeave.Core.RegisterWriteReceipt] CommitStagedAsync(RegWeave.Core.SignalStageResult, System.Threading.CancellationToken)
+  Method Void CommitConfirmed(System.Threading.CancellationToken)
+  Property RegWeave.Core.OutputDeliveryPolicy Policy
+  Property RegWeave.Core.RegisterDefinition`1[T] Definition
+  Property RegWeave.Runtime.InputSignal`1[T] Observed
+  Property System.Guid EndpointInstanceId
+TYPE RegWeave.Runtime.RangeFailureDiagnostics : System.ValueType
+  Constructor Void .ctor(System.Collections.Generic.KeyValuePair`2[RegWeave.Runtime.RangeFailureSignature,System.Int64][], Int64)
+  Method Boolean Equals(RegWeave.Runtime.RangeFailureDiagnostics)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(System.Collections.Generic.KeyValuePair`2[RegWeave.Runtime.RangeFailureSignature,System.Int64][] ByRef, Int64 ByRef)
+  Property Int64 UntrackedCount
+  Property System.Collections.Generic.KeyValuePair`2[RegWeave.Runtime.RangeFailureSignature,System.Int64][] Entries
+TYPE RegWeave.Runtime.RangeFailureSignature : System.ValueType
+  Constructor Void .ctor(RegWeave.Core.RegisterRange, Boolean, RegWeave.Core.IoStatus, Int64, RegWeave.Core.IoFailureScope, Boolean)
+  Method Boolean Equals(RegWeave.Runtime.RangeFailureSignature)
+  Method Boolean Equals(System.Object)
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterRange ByRef, Boolean ByRef, RegWeave.Core.IoStatus ByRef, Int64 ByRef, RegWeave.Core.IoFailureScope ByRef, Boolean ByRef)
+  Property Boolean IsWrite
+  Property Boolean WriteNotApplied
+  Property Int64 NativeCode
+  Property RegWeave.Core.IoFailureScope Scope
+  Property RegWeave.Core.IoStatus Status
+  Property RegWeave.Core.RegisterRange Range
+TYPE RegWeave.Runtime.RegisterOutputBlock : System.Object
+  Method Byte[] CopyDesiredBytes()
+  Method Byte[] CreatePayload(System.ReadOnlySpan`1[System.Byte])
+  Method Field`1 CreateField[T](RegWeave.Core.RegisterDefinition`1[T])
+  Method RegWeave.Core.RegisterBlockDesired ReadDesired()
+  Method RegWeave.Core.SignalStageResult Stage(System.ReadOnlySpan`1[System.Byte])
+  Method RegWeave.Core.SignalStageResult Stage(System.ReadOnlySpan`1[System.Byte], RegWeave.Runtime.OutputEpoch)
+  Method RegWeave.Runtime.OutputEpoch CaptureStageEpoch()
+  Method System.Threading.Tasks.Task`1[RegWeave.Core.RegisterCommitResult] CommitAsync(System.Threading.CancellationToken)
+  Method Void CommitConfirmed(System.Threading.CancellationToken)
+  NestedType RegWeave.Runtime.RegisterOutputBlock+Field`1[T]
+  Property Int32 ByteCount
+  Property RegWeave.Core.RegisterDefinition`1[System.Byte[]] Definition
+  Property RegWeave.Core.RegisterRange Range
+TYPE RegWeave.Runtime.RegisterOutputBlock+Field`1 : System.Object
+  Method Void Write(System.Span`1[System.Byte], T)
+  Property RegWeave.Core.RegisterDefinition`1[T] Definition
+  Property RegWeave.Runtime.RegisterOutputBlock Owner
+TYPE RegWeave.Runtime.RegisterScanPlan : System.Object
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaCatalog)
+  Method CompiledPlan Snapshot()
+  Method Void Add(RegWeave.Core.RegisterMonitor)
+  Method Void AddRange(System.Collections.Generic.IEnumerable`1[RegWeave.Core.RegisterMonitor])
+  NestedType RegWeave.Runtime.RegisterScanPlan+CompiledBlock
+  NestedType RegWeave.Runtime.RegisterScanPlan+CompiledPlan
+  Property System.Collections.Generic.IReadOnlyList`1[RegWeave.Core.RegisterMonitor] Monitors
+TYPE RegWeave.Runtime.RegisterScanPlan+CompiledBlock : System.Object
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaId, Int64, Int32, Boolean, System.TimeSpan, Boolean, System.String, System.Collections.Generic.IReadOnlyList`1[RegWeave.Core.RegisterBinding])
+  Method Boolean Equals(CompiledBlock)
+  Method Boolean Equals(System.Object)
+  Method CompiledBlock <Clone>$()
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(RegWeave.Core.RegisterAreaId ByRef, Int64 ByRef, Int32 ByRef, Boolean ByRef, System.TimeSpan ByRef, Boolean ByRef, System.String ByRef, System.Collections.Generic.IReadOnlyList`1[RegWeave.Core.RegisterBinding] ByRef)
+  Property Boolean IsRead
+  Property Boolean OneShot
+  Property Int32 UnitCount
+  Property Int64 StartUnit
+  Property RegWeave.Core.RegisterAreaId Area
+  Property System.Collections.Generic.IReadOnlyList`1[RegWeave.Core.RegisterBinding] Members
+  Property System.String Key
+  Property System.TimeSpan Interval
+TYPE RegWeave.Runtime.RegisterScanPlan+CompiledPlan : System.Object
+  Constructor Void .ctor(Int64, System.Collections.Generic.IReadOnlyList`1[RegWeave.Runtime.RegisterScanPlan+CompiledBlock], System.Collections.Generic.IReadOnlyList`1[RegWeave.Runtime.RegisterScanPlan+CompiledBlock])
+  Method Boolean Equals(CompiledPlan)
+  Method Boolean Equals(System.Object)
+  Method CompiledPlan <Clone>$()
+  Method Int32 GetHashCode()
+  Method System.String ToString()
+  Method Void Deconstruct(Int64 ByRef, System.Collections.Generic.IReadOnlyList`1[RegWeave.Runtime.RegisterScanPlan+CompiledBlock] ByRef, System.Collections.Generic.IReadOnlyList`1[RegWeave.Runtime.RegisterScanPlan+CompiledBlock] ByRef)
+  Property CompiledPlan Empty
+  Property Int64 Version
+  Property System.Collections.Generic.IReadOnlyList`1[RegWeave.Runtime.RegisterScanPlan+CompiledBlock] Reads
+  Property System.Collections.Generic.IReadOnlyList`1[RegWeave.Runtime.RegisterScanPlan+CompiledBlock] Writes
+TYPE RegWeave.Runtime.RegisterShadowStore : System.Object
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaCatalog)
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaCatalog, System.TimeProvider)
+  Method Boolean ClearDirtyBitsIfUnchanged(RegWeave.Core.RegisterAreaId, Int64, Int32, System.ReadOnlySpan`1[System.Byte])
+  Method Boolean ClearDirtyUnitsIfUnchanged(RegWeave.Core.RegisterAreaId, Int64, Int32, System.ReadOnlySpan`1[System.Byte])
+  Method Boolean CopyDesiredBits(RegWeave.Core.RegisterAreaId, Int64, Int32, System.Span`1[System.Byte])
+  Method Boolean CopyDesiredUnits(RegWeave.Core.RegisterAreaId, Int64, Int32, System.Span`1[System.Byte])
+  Method Boolean HasDirtyBits(RegWeave.Core.RegisterAreaId, Int64, Int32)
+  Method Boolean HasDirtyUnits(RegWeave.Core.RegisterAreaId, Int64, Int32)
+  Method Boolean TryGetBoundBit(RegWeave.Core.RegisterBinding, Boolean ByRef)
+  Method Boolean TryGetDesiredBoundBit(RegWeave.Core.RegisterBinding, Boolean ByRef)
+  Method Boolean TryGetEffectiveBoundBit(RegWeave.Core.RegisterBinding, Boolean ByRef)
+  Method Boolean TryGetEffectiveWordBit(RegWeave.Core.RegisterAddress, Int32, Boolean ByRef)
+  Method Boolean TryGetWordBit(RegWeave.Core.RegisterAddress, Int32, Boolean ByRef)
+  Method Boolean TryReadBits(RegWeave.Core.RegisterAreaId, Int64, Int32, System.Span`1[System.Byte])
+  Method Boolean TryReadEffectiveBits(RegWeave.Core.RegisterAreaId, Int64, Int32, System.Span`1[System.Byte])
+  Method Boolean TryReadEffectiveUnits(RegWeave.Core.RegisterAreaId, Int64, Int32, System.Span`1[System.Byte])
+  Method Boolean TryReadUnits(RegWeave.Core.RegisterAreaId, Int64, Int32, System.Span`1[System.Byte])
+  Method RegWeave.Core.RegisterAreaDescriptor GetDescriptor(RegWeave.Core.RegisterAreaId)
+  Method Void ClearDirtyBits(RegWeave.Core.RegisterAreaId, Int64, Int32)
+  Method Void ClearDirtyUnits(RegWeave.Core.RegisterAreaId, Int64, Int32)
+  Method Void PublishBits(RegWeave.Core.RegisterAreaId, Int64, Int32, System.ReadOnlySpan`1[System.Byte])
+  Method Void PublishUnits(RegWeave.Core.RegisterAreaId, Int64, System.ReadOnlySpan`1[System.Byte])
+  Method Void StageBinding(RegWeave.Core.RegisterBinding, System.ReadOnlySpan`1[System.Byte])
+  Method Void StageBits(RegWeave.Core.RegisterAreaId, Int64, Int32, System.ReadOnlySpan`1[System.Byte])
+  Method Void StageBoundBit(RegWeave.Core.RegisterBinding, Boolean)
+  Method Void StageUnits(RegWeave.Core.RegisterAreaId, Int64, System.ReadOnlySpan`1[System.Byte])
+  Method Void StageWordBit(RegWeave.Core.RegisterAddress, Int32, Boolean)
+TYPE RegWeave.Runtime.SignalHandshake : System.Object
+  Constructor Void .ctor(RegWeave.Runtime.InputSignal`1[System.Boolean], RegWeave.Runtime.OutputSignal`1[System.Boolean], System.Func`1[RegWeave.Runtime.OutputEpoch])
+  Constructor Void .ctor(RegWeave.Runtime.OutputSignal`1[System.Boolean], RegWeave.Runtime.InputSignal`1[System.Boolean], System.Func`1[RegWeave.Runtime.OutputEpoch])
+  Method Boolean ReadAck()
+  Method Boolean ReadRequest()
+  Method Void Abort()
+  Method Void WriteAck(Boolean)
+  Method Void WriteRequest(Boolean)
+  Property Boolean CanStart
+  Property RegWeave.Runtime.OutputEpoch CurrentEpoch
+TYPE RegWeave.Runtime.SignalUnavailableException : System.InvalidOperationException
+  Constructor Void .ctor(System.String, RegWeave.Core.SignalQuality, RegWeave.Core.SignalObservationSource, System.Nullable`1[System.TimeSpan], System.Nullable`1[System.Int64], System.String)
+  Property RegWeave.Core.SignalObservationSource ObservationSource
+  Property RegWeave.Core.SignalQuality Quality
+  Property System.Nullable`1[System.Int64] NativeStatusCode
+  Property System.Nullable`1[System.TimeSpan] Age
+  Property System.String SignalId
+TYPE RegWeave.Runtime.SubscriptionSignal`1 : System.Object
+  Constructor Void .ctor(System.String, System.Func`2[System.Threading.CancellationToken,System.Collections.Generic.IAsyncEnumerable`1[RegWeave.Core.SignalSample`1[T]]], System.TimeSpan, System.TimeProvider, System.Nullable`1[System.Guid], Int32)
+  Method Boolean TryRead(RegWeave.Core.SignalSample`1[T] ByRef)
+  Method RegWeave.Runtime.SubscriptionSignal`1[T] FromCallback(System.String, System.Func`3[System.Action`1[RegWeave.Core.SignalSample`1[T]],System.Threading.CancellationToken,System.Threading.Tasks.Task], System.TimeSpan, System.TimeProvider, System.Nullable`1[System.Guid], Int32)
+  Method System.IDisposable Subscribe(System.IObserver`1[RegWeave.Core.SignalSample`1[T]])
+  Method System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.ValueTask DisposeAsync()
+  Method Void Start()
+  Property RegWeave.Core.ISignalGeneration Acquisition
+  Property System.Guid EndpointInstanceId
+  Property System.String SignalId
+  Property System.Threading.Tasks.Task Completion
+TYPE RegWeave.Runtime.TaskInputImage : System.Object
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.TimeProvider)
+  Method Boolean IsQualified(System.TimeSpan, System.TimeSpan)
+  Method Input`1 Bind(RegWeave.Runtime.InputSignal`1[System.Byte[]], System.Memory`1[System.Byte])
+  Method Input`1 Bind[T](RegWeave.Core.ICachedSignal`1[T])
+  Method RegWeave.Core.SignalStageResult StageDecision[T](RegWeave.Core.IOutputSignal`1[T], T, System.TimeSpan, System.TimeSpan)
+  Method Void Capture()
+  Method Void CaptureFor[T](RegWeave.Core.IOutputSignal`1[T])
+  NestedType RegWeave.Runtime.TaskInputImage+Input`1[T]
+TYPE RegWeave.Runtime.TaskInputImage+Input`1 : System.Object
+  Property RegWeave.Core.SignalSample`1[T] Sample
+TYPE RegWeave.Runtime.TransportCleanupException : System.Exception
+  Property RegWeave.Core.IoResult Result
+  Property System.String Operation
+TYPE RegWeave.Transports.InMemoryRegisterTransport : System.Object
+  Constructor Void .ctor(RegWeave.Core.RegisterAreaCatalog)
+  Method RegWeave.Core.IoResult Close()
+  Method RegWeave.Core.IoResult Open()
+  Method RegWeave.Core.IoResult Probe()
+  Method RegWeave.Core.IoResult Read(RegWeave.Core.RegisterRange, System.Span`1[System.Byte])
+  Method RegWeave.Core.IoResult ReadBits(RegWeave.Core.RegisterBitRange, System.Span`1[System.Byte])
+  Method RegWeave.Core.IoResult Recover()
+  Method RegWeave.Core.IoResult Write(RegWeave.Core.RegisterRange, System.ReadOnlySpan`1[System.Byte])
+  Method RegWeave.Core.IoResult WriteBits(RegWeave.Core.RegisterBitRange, System.ReadOnlySpan`1[System.Byte])
+  Method Void Dispose()
+  Property RegWeave.Core.RegisterTransportCapabilities Capabilities
+TYPE RegWeave.Transports.NodeRegisterTransport`1 : System.Object
+  Method RegWeave.Core.IoResult Close()
+  Method RegWeave.Core.IoResult Open()
+  Method RegWeave.Core.IoResult Probe()
+  Method RegWeave.Core.IoResult Read(RegWeave.Core.RegisterRange, System.Span`1[System.Byte])
+  Method RegWeave.Core.IoResult ReadBits(RegWeave.Core.RegisterBitRange, System.Span`1[System.Byte])
+  Method RegWeave.Core.IoResult Recover()
+  Method RegWeave.Core.IoResult Write(RegWeave.Core.RegisterRange, System.ReadOnlySpan`1[System.Byte])
+  Method RegWeave.Core.IoResult WriteBits(RegWeave.Core.RegisterBitRange, System.ReadOnlySpan`1[System.Byte])
+  Method Void Dispose()
+  Property RegWeave.Core.RegisterAreaCatalog Areas
+  Property RegWeave.Core.RegisterTransportCapabilities Capabilities
