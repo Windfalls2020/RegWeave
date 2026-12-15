@@ -50,3 +50,7 @@ Create a local package.
     dotnet pack src/RegWeave -c Release -o artifacts
 
 The current version is 2.0.0-rc.36. The core software and simulation results apply to the tested Windows x64 builds. Validate access, recovery, write outcomes, and cleanup with the specific device, adapter, and workload before deploying a new integration.
+
+## License
+
+RegWeave is available under the [BSD 2-Clause License](LICENSE). Commercial use is permitted. Retain the copyright notice, license conditions, and disclaimer when redistributing source or binaries. Cite [Windfalls2020/RegWeave](https://github.com/Windfalls2020/RegWeave) when crediting the project.

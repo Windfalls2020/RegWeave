@@ -1,1 +1,39 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><PlatformTarget>AnyCPU</PlatformTarget><LangVersion>latest</LangVersion><AllowUnsafeBlocks>false</AllowUnsafeBlocks><AssemblyName>RegWeave</AssemblyName><RootNamespace>RegWeave</RootNamespace><PackageId>RegWeave</PackageId><Version>2.0.0-rc.36</Version><AssemblyVersion>2.0.0.0</AssemblyVersion><FileVersion>2.0.0.36</FileVersion><GenerateDocumentationFile>true</GenerateDocumentationFile><Deterministic>true</Deterministic><DebugType>portable</DebugType><IncludeSymbols>true</IncludeSymbols><SymbolPackageFormat>snupkg</SymbolPackageFormat><PackageReadmeFile>README.md</PackageReadmeFile><Description>Protocol-independent typed controller signals with qualified caches, guarded outputs, cyclic scheduling and reactive observation.</Description><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AnalysisLevel>latest</AnalysisLevel></PropertyGroup><ItemGroup><None Include="../../README.md" Pack="true" PackagePath="/" /><None Include="../../docs/PayloadsAndProtocols.md" Pack="true" PackagePath="docs/" /><None Include="../../docs/ReactiveSignals.md" Pack="true" PackagePath="docs/" /><None Include="../../docs/EndpointContracts.md" Pack="true" PackagePath="docs/" /></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <AssemblyName>RegWeave</AssemblyName>
+    <RootNamespace>RegWeave</RootNamespace>
+    <PackageId>RegWeave</PackageId>
+    <Version>2.0.0-rc.36</Version>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.36</FileVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Protocol-independent typed controller signals with qualified caches, guarded outputs, cyclic scheduling and reactive observation.</Description>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Authors>Windfalls2020</Authors>
+    <Company>RegWeave</Company>
+    <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Windfalls2020/RegWeave</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Windfalls2020/RegWeave</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <GenerateRepositoryUrlAttribute>false</GenerateRepositoryUrlAttribute>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../docs/PayloadsAndProtocols.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/ReactiveSignals.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/EndpointContracts.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
