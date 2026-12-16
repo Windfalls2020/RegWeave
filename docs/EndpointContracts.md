@@ -1,4 +1,4 @@
-# Endpoint and process-data contracts (rc.16)
+# Endpoint and process-data contracts
 
 RegWeave owns typed process data, acquisition lifetimes and output delivery.
 Applications own protocol adapters, process interlocks, user authorization and
@@ -44,7 +44,7 @@ outcomes. The same counters are available through the endpoint meter.
 
 ## Explicit runtime policies on controller examples
 
-All four example factories accept the same optional options parameter:
+The [four adapter examples](../samples) accept the same optional options parameter:
 
 ```csharp
 await using var meter = ModbusControllerDevice.CreateTcp("Meter", new(host),
