@@ -1,0 +1,19 @@
+<Project>
+  <Import Project="..\Directory.Build.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.CLSCompliantAttribute">
+      <_Parameter1>false</_Parameter1>
+    </AssemblyAttribute>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/RegWeave/RegWeave.csproj"
+                      Condition="'$(UseReleasedRegWeave)' != 'true'" />
+    <PackageReference Include="RegWeave" Version="[2.0.0-rc.36]"
+                      Condition="'$(UseReleasedRegWeave)' == 'true'" />
+  </ItemGroup>
+</Project>
