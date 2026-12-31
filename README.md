@@ -1,18 +1,21 @@
 # RegWeave
 
-RegWeave provides typed reads and writes for industrial controllers. Applications work with qualified cached data, cyclic acquisition, guarded outputs, and optional observation. Adapter authors implement the transport and map the device's addresses, registers, or nodes to application signals.
+RegWeave lets a .NET scan loop and a display share one acquisition. Read typed signals, check their quality, and trace which write reached the transport. Adapters map registers or native nodes to the same application model.
+
+> **Before using rc.36 with equipment**
+> Validate every configured write policy. Allow only `WritePolicy.Stage` or `WritePolicy.WriteThrough`. An undefined value can trigger a direct transfer. Give each command one producer from staging through commit. Parameterless `CommitAsync()` can send a newer staged value if another producer replaces yours. Transport success alone does not confirm machine completion.
 
 The runtime library targets net8.0. Use a serviced .NET 10 host for the current release candidate. The core has no runtime NuGet dependencies.
 
 ## Quickstart
 
-Run the [Quickstart project](samples/Quickstart) from the repository root with the .NET 10 SDK.
+Run the [Quickstart project](samples/Quickstart) from the repository root without hardware. Check `dotnet --version` there first. Use SDK 10.0.404 or a later patch in the 10.0.4xx band as specified in [global.json](global.json).
 
 ```sh
 dotnet run --project samples/Quickstart -c Release
 ```
 
-It exercises qualified cached reads, a cyclic task's input capture, reactive observation, guarded writes and direct readback. It also demonstrates per-node quality in a native node batch. Both transports run in process.
+Expect a 23.5 °C scan value, a 24.0 °C readback, and `Disconnected` after stop. The native node batch shows `Good` and `InvalidData` side by side. Both transports run in process.
 
 The short example below shows the first qualified read. To use the shipped DLL, [run the samples against the published package](samples/README.md#run-against-the-published-package).
 
